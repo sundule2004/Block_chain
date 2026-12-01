@@ -4,8 +4,13 @@ const signInPages = ["/signin"];
 const protectedPages = ["/", "/server"];
 
 export default convexAuthNextjsProxy(async (request, { isAuthenticated }) => {
-  const { pathname } = request.nextUrl;
-  if (signInPages.includes(pathname) && (await isAuthenticated())) {
+  const { pathname, searchParams } = request.nextUrl;
+  // GitHub returns to /signin?code=...; let the page finish that sign-in.
+  if (
+    signInPages.includes(pathname) &&
+    !searchParams.has("code") &&
+    (await isAuthenticated())
+  ) {
     return nextjsProxyRedirect(request, "/");
   }
   if (protectedPages.includes(pathname) && !(await isAuthenticated())) {
