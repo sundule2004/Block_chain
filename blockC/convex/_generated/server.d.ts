@@ -31,9 +31,11 @@ type Env = {
   readonly CONVEX_CLOUD_URL: string;
   readonly CONVEX_SITE_URL: string;
   readonly AUTH_EMAIL_FROM: string | undefined;
-  readonly AUTH_GITHUB_CLIENT_ID: string;
-  readonly AUTH_GITHUB_CLIENT_SECRET: string;
-  readonly RESEND_API_KEY: string;
+  readonly AUTH_GITHUB_ID: string;
+  readonly AUTH_GITHUB_SECRET: string;
+  readonly AUTH_GOOGLE_ID: string;
+  readonly AUTH_GOOGLE_SECRET: string;
+  readonly RESEND_API_KEY: string | undefined;
   readonly SITE_URL: string | undefined;
 };
 
